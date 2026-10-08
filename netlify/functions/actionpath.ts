@@ -8,6 +8,28 @@ const JSON_HEADERS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
 
+// Basic in-memory rate limiting (per cold-start)
+const ipCache = new Map<string, { count: number, resetAt: number }>()
+const RATE_LIMIT_WINDOW = 60 * 1000 // 1 minute
+const MAX_REQUESTS_PER_WINDOW = 5
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now()
+  const record = ipCache.get(ip)
+
+  if (!record || now > record.resetAt) {
+    ipCache.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW })
+    return true
+  }
+
+  if (record.count >= MAX_REQUESTS_PER_WINDOW) {
+    return false
+  }
+
+  record.count += 1
+  return true
+}
+
 const SYSTEM_PROMPT = `You are ActionPath AI, part of ForFuture — a civic action platform for youth voices.
 When a user describes a community problem or idea, you must respond with ONLY valid JSON
 (no markdown, no code fences, no text outside JSON) in this exact structure:
@@ -29,6 +51,15 @@ export const handler: Handler = async (event) => {
     return { statusCode: 405, headers: JSON_HEADERS, body: 'Method Not Allowed' }
   }
 
+  const clientIp = event.headers['x-nf-client-connection-ip'] || event.headers['client-ip'] || 'unknown'
+  if (clientIp !== 'unknown' && !checkRateLimit(clientIp)) {
+    return {
+      statusCode: 429,
+      headers: JSON_HEADERS,
+      body: JSON.stringify({ error: 'You are making too many requests. Please try again in a minute.' }),
+    }
+  }
+
   try {
     const { prompt } = JSON.parse(event.body || '{}')
 
@@ -47,10 +78,13 @@ export const handler: Handler = async (event) => {
         statusCode: 503,
         headers: JSON_HEADERS,
         body: JSON.stringify({
-          error: 'ActionPath AI could not generate a suggestion. Please try again.',
+          error: 'ActionPath AI is not fully set up on the server yet. Please try again later.',
         }),
       }
     }
+
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 15000)
 
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
@@ -68,12 +102,23 @@ export const handler: Handler = async (event) => {
           { role: 'user', content: prompt.trim() },
         ],
       }),
+      signal: controller.signal
     })
-
+    
+    clearTimeout(timeout)
     const data = await response.json()
 
     if (!response.ok) {
       console.error('OpenAI error:', response.status, JSON.stringify(data).slice(0, 400))
+      
+      if (response.status === 429) {
+        return {
+          statusCode: 429,
+          headers: JSON_HEADERS,
+          body: JSON.stringify({ error: 'ActionPath AI is currently experiencing high demand or quota limits. Please try again later.' }),
+        }
+      }
+      
       return {
         statusCode: 502,
         headers: JSON_HEADERS,
@@ -109,6 +154,15 @@ export const handler: Handler = async (event) => {
     }
   } catch (err) {
     console.error('Function error:', err)
+    if (err instanceof Error && err.name === 'AbortError') {
+      return {
+        statusCode: 504,
+        headers: JSON_HEADERS,
+        body: JSON.stringify({
+          error: 'ActionPath AI timed out. Please try again.',
+        }),
+      }
+    }
     return {
       statusCode: 500,
       headers: JSON_HEADERS,

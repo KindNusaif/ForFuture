@@ -716,8 +716,19 @@ function buildInsertRow(input: CreateMovementInput): Record<string, unknown> {
   return row
 }
 
+const _anonymousPostRateLimit = new Map<string, number>()
+
 export async function createPost(input: CreateMovementInput) {
   const client = requireSupabase()
+  
+  if (input.postingIdentity === 'youth_voice') {
+    const lastPost = _anonymousPostRateLimit.get('youth_voice') || 0
+    if (Date.now() - lastPost < 60 * 1000) {
+      throw new Error('You are posting too quickly. Please wait a minute before publishing another Youth Voice post.')
+    }
+    _anonymousPostRateLimit.set('youth_voice', Date.now())
+  }
+  
   const insertRow = buildInsertRow(input)
 
   if (

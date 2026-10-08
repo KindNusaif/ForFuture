@@ -79,18 +79,13 @@ function Hero() {
               {!authReady ? (
                 <div className="landing-hero-cta-placeholder" aria-hidden />
               ) : (
-                <>
-                  <Link
-                    to={signedIn ? '/feed' : '/signup'}
-                    className="landing-hero-cta-primary"
-                  >
-                    {signedIn ? t('landing.heroMyFeed') : t('landing.joinCta')}
-                    <ArrowRight className="landing-hero-cta-arrow h-4 w-4 shrink-0" aria-hidden />
-                  </Link>
-                  <Link to="/explore" className="landing-hero-cta-secondary">
-                    {t('nav.exploreMovements')}
-                  </Link>
-                </>
+                <Link
+                  to={signedIn ? '/feed' : '/explore'}
+                  className="landing-hero-cta-primary"
+                >
+                  {signedIn ? t('landing.heroMyFeed') : t('nav.exploreMovements')}
+                  <ArrowRight className="landing-hero-cta-arrow h-4 w-4 shrink-0" aria-hidden />
+                </Link>
               )}
             </div>
             <div className="landing-hero-social">
