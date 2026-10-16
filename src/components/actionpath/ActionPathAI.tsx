@@ -101,6 +101,7 @@ export default function ActionPathAI({
     Boolean(user)
 
   const canRetry =
+    // eslint-disable-next-line react-hooks/refs
     Boolean(lastValidInputRef.current) &&
     !loading &&
     !cooldownActive &&
@@ -114,8 +115,9 @@ export default function ActionPathAI({
     }
   }, [])
 
+  const isRateLimited = retryAfterSec != null && retryAfterSec > 0
   useEffect(() => {
-    if (retryAfterSec == null || retryAfterSec <= 0) return
+    if (!isRateLimited) return
     const timer = window.setInterval(() => {
       setRetryAfterSec((sec) => {
         if (sec == null || sec <= 1) return null
@@ -123,7 +125,7 @@ export default function ActionPathAI({
       })
     }, 1000)
     return () => window.clearInterval(timer)
-  }, [errorCode === 'rate_limit' ? error : null])
+  }, [isRateLimited])
 
   function resolveErrorMessage(err: unknown): string {
     if (err instanceof ActionPathAiError) {

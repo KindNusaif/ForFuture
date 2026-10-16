@@ -108,6 +108,7 @@ export default function MovementDetailView({
 
   useEffect(() => {
     if (!commentsAllowed) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCommentCount(0)
       return
     }

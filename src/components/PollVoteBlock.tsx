@@ -35,7 +35,10 @@ export default function PollVoteBlock({
   const { t } = useTranslation()
   const { gate } = useAuthGate()
   const poll = post.poll
-  const pollOptions = Array.isArray(poll?.options) ? poll.options : []
+  const pollOptions = useMemo(
+    () => (Array.isArray(poll?.options) ? poll.options : []),
+    [poll],
+  )
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null)
 
   const contextText = useMemo(() => pollContextText(post), [post])

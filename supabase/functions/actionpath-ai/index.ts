@@ -198,6 +198,7 @@ function looksLikeRealWord(token: string): boolean {
 }
 
 function hasMeaningfulWords(text: string): boolean {
+  // eslint-disable-next-line no-control-regex
   const hasNonLatin = /[^\u0000-\u024F]/u.test(text)
   if (hasNonLatin) {
     const words = [...text.matchAll(/[\p{L}\p{M}]{3,}/gu)].map((m) => m[0])

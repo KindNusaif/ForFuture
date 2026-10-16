@@ -39,6 +39,7 @@ export default function NotificationCenter() {
 
   useLayoutEffect(() => {
     if (!open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDropdownStyle(null)
       return
     }

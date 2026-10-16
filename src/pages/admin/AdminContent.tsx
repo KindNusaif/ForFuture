@@ -55,6 +55,7 @@ export default function AdminContent() {
   }, [debouncedSearch, movementFilter])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load()
   }, [load])
 

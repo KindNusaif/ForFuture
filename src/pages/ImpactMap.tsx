@@ -76,21 +76,25 @@ export default function ImpactMapPage() {
 
   const showMapEmptyOverlay = filtered.length > 0 && mappable.length === 0
 
+  const geoLat = geo.position?.lat
+  const geoLng = geo.position?.lng
+
   useEffect(() => {
-    if (!geo.position) {
+    if (geoLat == null || geoLng == null) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDetectedAreaLabel(null)
       return
     }
     if (!isGoogleMapsConfigured()) return
 
     let cancelled = false
-    void reverseGeocode(geo.position.lat, geo.position.lng).then((label) => {
+    void reverseGeocode(geoLat, geoLng).then((label) => {
       if (!cancelled && label) setDetectedAreaLabel(label)
     })
     return () => {
       cancelled = true
     }
-  }, [geo.position?.lat, geo.position?.lng])
+  }, [geoLat, geoLng])
 
   useEffect(() => {
     if (!geo.position || geo.loading) return

@@ -17,7 +17,6 @@ interface ContentOwnerMenuProps {
 
 export default function ContentOwnerMenu({
   post,
-  shareMode: _shareMode,
   detailPath,
   onDelete,
   compact = false,

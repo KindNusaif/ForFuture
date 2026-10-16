@@ -69,6 +69,7 @@ export function useGeolocation(options: UseGeolocationOptions = {}): UseGeolocat
     if (!tryInitialOnMount || initialAttempted.current) return
     if (!navigator.geolocation) return
     initialAttempted.current = true
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true)
     navigator.geolocation.getCurrentPosition(
       (pos) => {

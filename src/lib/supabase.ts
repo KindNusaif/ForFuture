@@ -40,11 +40,12 @@ function getClient(): SupabaseClient {
       },
     })
   } catch (err) {
-    clientInitError =
+    const msg =
       err instanceof Error
         ? err.message
         : 'Supabase client could not be initialized. Check VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.'
-    throw new Error(clientInitError)
+    clientInitError = msg
+    throw new Error(msg, { cause: err })
   }
   return client
 }

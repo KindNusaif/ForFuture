@@ -307,9 +307,9 @@ function PostFeedContent({
       reliefHub,
       reliefSubtype,
       isFollowingFeed,
-      followedIdsKey,
       feedCacheKey,
       chronological,
+      isGuest,
     ],
   )
 
@@ -352,6 +352,7 @@ function PostFeedContent({
 
   useEffect(() => {
     if (isFollowingFeed && movementFollows.loading) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoading(true)
       return
     }
@@ -377,6 +378,7 @@ function PostFeedContent({
 
   useEffect(() => {
     if (isGuest) return
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPosts((prev) =>
       applyFollowStateToPosts(prev, movementFollows.followedIds, movementFollows.followerCounts),
     )
@@ -420,6 +422,7 @@ function PostFeedContent({
   useEffect(() => {
     commentEligibleIdsRef.current = commentEligibleIds
     if (commentEligibleIds.length === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCommentCounts({})
       return
     }

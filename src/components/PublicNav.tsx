@@ -54,6 +54,7 @@ export default function PublicNav() {
   const showLaptopMenu = showMarketingCenterNav
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpen(false)
   }, [location.pathname, location.search, location.hash])
 

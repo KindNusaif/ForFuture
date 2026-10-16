@@ -94,7 +94,7 @@ export default function InspireHub() {
         }
       }
     },
-    [activeFilter, user?.id, t],
+    [activeFilter, user, t],
   )
 
   useEffect(() => {
@@ -102,6 +102,7 @@ export default function InspireHub() {
   }, [loadPage])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadPage(0, false)
   }, [loadPage])
 

@@ -176,11 +176,13 @@ export default function CreatePost() {
   useEffect(() => {
     if (!useWizardMode) return
     if (typeFromUrl && typeFromUrl !== 'quick_youth_poll' && MOVEMENT_TYPE_VALUES.includes(typeFromUrl as MovementType)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setTypeExplicitlyChosen(true)
     }
   }, [useWizardMode, typeFromUrl])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (isPoll && !category) setCategory('Community')
   }, [isPoll, category])
 
@@ -188,6 +190,7 @@ export default function CreatePost() {
     if (!useWizardMode) return
     const draft = loadCreateMovementDraft()
     if (!draft) return
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setWizardStep(draft.wizardStep)
     setMovementType(draft.movementType)
     setTitle(draft.title)

@@ -118,6 +118,7 @@ export default function InspireDetail({ backTo = '/inspire', backLabel }: Inspir
   useEffect(() => {
     if (!id) return
     let cancelled = false
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true)
     void fetchInspirePostById(id, user?.id)
       .then((p) => {

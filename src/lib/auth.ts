@@ -200,6 +200,7 @@ export async function signUp(
       if (profileErr instanceof Error) throw profileErr
       throw new Error(
         'PROFILE_SETUP_FAILED: Your account was created, but we could not finish setting up your profile. Please try logging in.',
+        { cause: profileErr },
       )
     }
   }

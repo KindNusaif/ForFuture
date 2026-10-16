@@ -32,7 +32,7 @@ export function getPublicShareUrl(postId: string): string {
   return `${getAppOrigin()}${guestMovementDetailPath(postId)}`
 }
 
-export function getMovementShareUrl(postId: string, _mode?: 'guest' | 'member'): string {
+export function getMovementShareUrl(postId: string): string {
   return getPublicShareUrl(postId)
 }
 

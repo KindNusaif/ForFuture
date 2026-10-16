@@ -85,6 +85,7 @@ export default function CommentsSection({
   }, [allowed, post.id, syncCount])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadInitial()
   }, [loadInitial])
 

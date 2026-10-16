@@ -42,6 +42,7 @@ export function useRelatedMovements(
   }, [postId, category, viewerUserId, enabled])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load()
   }, [load])
 

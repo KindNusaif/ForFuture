@@ -50,6 +50,7 @@ export function CreatePollProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!loading && pendingOpenRef.current) {
       pendingOpenRef.current = false
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (isMember) setOpen(true)
     }
   }, [loading, isMember])
@@ -72,7 +73,7 @@ export function CreatePollProvider({ children }: { children: ReactNode }) {
         }
       })()
     },
-    [notifyPublished, t, toast, user?.id],
+    [notifyPublished, t, toast, user],
   )
 
   const value = useMemo(

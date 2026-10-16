@@ -46,6 +46,7 @@ export default function AdminCommentReportsPanel() {
   }, [])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load()
   }, [load])
 

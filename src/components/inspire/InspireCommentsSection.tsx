@@ -80,6 +80,7 @@ export default function InspireCommentsSection({
   }, [inspirePostId, syncCount])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadInitial()
   }, [loadInitial])
 

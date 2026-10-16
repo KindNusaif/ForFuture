@@ -40,6 +40,7 @@ export function useNotifications(userId: string | undefined) {
   }, [userId])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load()
     if (!userId) return
     const timer = window.setInterval(() => void load(), POLL_MS)

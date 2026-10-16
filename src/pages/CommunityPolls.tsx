@@ -131,6 +131,7 @@ export default function CommunityPolls({ mode = 'member' }: CommunityPollsProps)
   )
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadPage(0, false)
     return () => abortRef.current?.abort()
   }, [loadPage])
@@ -273,6 +274,7 @@ export default function CommunityPolls({ mode = 'member' }: CommunityPollsProps)
   useEffect(() => {
     commentEligibleIdsRef.current = commentEligibleIds
     if (commentEligibleIds.length === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCommentCounts({})
       return
     }

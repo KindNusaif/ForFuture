@@ -104,10 +104,12 @@ function MovementDetailContent({
 
   const memberOnGuestRoute = !authLoading && isGuest && isMember
 
+  const postId = post?.id
+
   useEffect(() => {
-    if (!post || isGuest) return
-    void movementFollows.refreshCountsForPosts([post.id])
-  }, [post?.id, isGuest, movementFollows])
+    if (!postId || isGuest) return
+    void movementFollows.refreshCountsForPosts([postId])
+  }, [postId, isGuest, movementFollows])
 
   usePageMeta({
     title: post?.title ?? t('movementDetail.pageTitle', { defaultValue: 'Movement' }),
@@ -116,11 +118,11 @@ function MovementDetailContent({
   })
 
   useEffect(() => {
-    if (!post || typeof window === 'undefined') return
+    if (!postId || typeof window === 'undefined') return
     if (window.location.hash !== '#discussion-heading') return
     const el = document.getElementById('discussion-heading')
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [post?.id])
+  }, [postId])
 
   async function handlePetitionSign(postId: string) {
     if (isGuest) {

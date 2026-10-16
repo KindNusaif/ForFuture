@@ -29,6 +29,7 @@ export default function Login() {
 
   useEffect(() => {
     if (user && loading) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoading(false)
     }
   }, [user, loading])

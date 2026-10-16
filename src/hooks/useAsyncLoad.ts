@@ -119,7 +119,7 @@ export function useAsyncLoad<T>(
     void run()
   }, [run])
 
-  let depsKey = '[]'
+  let depsKey: string
   try {
     depsKey = JSON.stringify(deps)
   } catch {

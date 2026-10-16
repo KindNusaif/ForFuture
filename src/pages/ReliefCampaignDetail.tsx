@@ -58,9 +58,10 @@ export default function ReliefCampaignDetail({ mode = 'member' }: ReliefCampaign
     } finally {
       if (!options?.silent) setLoading(false)
     }
-  }, [id, user?.id, t])
+  }, [id, user, t])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load()
   }, [load])
 

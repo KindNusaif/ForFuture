@@ -77,6 +77,7 @@ function AppFrame({ children }: { children: ReactNode }) {
   const [themeTransitions, setThemeTransitions] = useState(false)
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeTransitions(false)
     if (isMarketing) return
     const id = window.requestAnimationFrame(() => setThemeTransitions(true))

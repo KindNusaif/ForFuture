@@ -60,6 +60,7 @@ export default function Onboarding() {
   useEffect(() => {
     if (step !== 3 || causes.length === 0 || !user) return
     let cancelled = false
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setPreviewLoading(true)
     const cats = categoriesFromCauseIds(causes)
     const category = cats[0]

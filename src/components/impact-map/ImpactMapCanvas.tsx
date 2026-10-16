@@ -41,24 +41,29 @@ export default function ImpactMapCanvas({
   const [mapError, setMapError] = useState<string | null>(null)
   const [mapReady, setMapReady] = useState(false)
 
+  const initialLocationRef = useRef(userLocation)
+
   useEffect(() => {
     if (!isGoogleMapsConfigured()) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setMapError('not_configured')
       return
     }
 
     let cancelled = false
     let themeObserver: MutationObserver | null = null
+    const markers = markersRef.current
 
     void (async () => {
       try {
         await loadGoogleMaps()
         if (cancelled || !containerRef.current) return
 
-        const center = userLocation
-          ? { lat: userLocation.lat, lng: userLocation.lng }
+        const loc = initialLocationRef.current
+        const center = loc
+          ? { lat: loc.lat, lng: loc.lng }
           : { lat: GOOGLE_DEFAULT_CENTER.lat, lng: GOOGLE_DEFAULT_CENTER.lng }
-        const zoom = userLocation ? USER_LOCATION_ZOOM : DEFAULT_MAP_ZOOM
+        const zoom = loc ? USER_LOCATION_ZOOM : DEFAULT_MAP_ZOOM
 
         const map = new google.maps.Map(containerRef.current, {
           center,
@@ -91,8 +96,8 @@ export default function ImpactMapCanvas({
     return () => {
       cancelled = true
       themeObserver?.disconnect()
-      markersRef.current.forEach((m) => m.setMap(null))
-      markersRef.current.clear()
+      markers.forEach((m) => m.setMap(null))
+      markers.clear()
       userMarkerRef.current?.setMap(null)
       userMarkerRef.current = null
       infoWindowRef.current?.close()
