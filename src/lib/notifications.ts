@@ -8,6 +8,9 @@ export type NotificationType =
   | 'movement_new_supporter'
   | 'volunteer_interest'
   | 'movement_milestone'
+  | 'participation_submitted'
+  | 'participation_approved'
+  | 'participation_rejected'
 
 export interface AppNotification {
   id: string

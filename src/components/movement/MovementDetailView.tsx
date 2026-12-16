@@ -12,6 +12,7 @@ import MovementActionButton from '../MovementActionButton'
 import PetitionActionButton from '../PetitionActionButton'
 import ReliefActionButton from '../relief/ReliefActionButton'
 import FollowMovementButton from '../FollowMovementButton'
+import VolunteerParticipationAction from './VolunteerParticipationAction'
 import ReportContentButton from '../ReportContentButton'
 import ShareButton from '../share/ShareButton'
 import PostOwnerControls from '../content/PostOwnerControls'
@@ -101,6 +102,11 @@ export default function MovementDetailView({
   const participating = !guestMode && Boolean(post.supported_by_me)
   const actionCount = post.support_count ?? 0
   const isOwner = isPostOwner(post, currentUserId)
+  const showParticipationVerification =
+    post.movement_type === 'volunteer_drive' &&
+    !guestMode &&
+    Boolean(currentUserId) &&
+    !isOwner
   const shareMode = guestMode ? 'guest' : 'member'
   const showOwnerBadge = isOwner && isYouthVoicePost(post)
   const commentsAllowed = canPostHaveComments(post)
@@ -292,6 +298,12 @@ export default function MovementDetailView({
             />
           ) : null}
           </div>
+          {showParticipationVerification && currentUserId && (
+            <VolunteerParticipationAction
+              postId={post.id}
+              currentUserId={currentUserId}
+            />
+          )}
           <div className="flex shrink-0 flex-wrap items-center gap-2">
             {commentsAllowed && (
               <CommentCountLink post={post} count={commentCount} onPage />
@@ -349,7 +361,7 @@ export default function MovementDetailView({
 
       <p className="text-center">
         <Link to={guestMode ? '/explore' : '/feed'} className="auth-link text-sm">
-          {t('movement.backToFeed', { defaultValue: '← Back to movements' })}
+          {t('movement.backToFeed', { defaultValue: '\u2190 Back to movements' })}
         </Link>
       </p>
     </div>
